@@ -162,11 +162,11 @@ function curto(n) {
   if (n >= 1e3) return Math.floor(n / 1e3) + "k";
   return String(n);
 }
-/* visualizações: sempre arredonda para cima, sem casa decimal: 13797341 -> "14M" */
+// visualizações e alcance: trunca, nunca arredonda para cima (13797341 vira 13.7M)
 function curtoCima(n) {
   if (n == null) return "";
-  if (n >= 1e6) return Math.ceil(n / 1e6) + "M";
-  if (n >= 1e3) return Math.ceil(n / 1e3) + "k";
+  if (n >= 1e6) return curto(n);
+  if (n >= 1e3) return curto(n);
   return String(n);
 }
 const milhar = new Intl.NumberFormat("pt-BR");
@@ -323,7 +323,7 @@ function renderRedes(r, dash) {
   const faixa = pub.faixa_etaria || [], cidades = pub.cidades || [], genero = pub.genero || { homens: 0, mulheres: 0 };
   const maxCid = Math.max(1, ...cidades.map((c) => c.percentual));
   const maxIdade = Math.max(...faixa.map((c) => c.percentual), 50);
-  const periodo = rede.periodo || "Dados atualizados todo dia";
+  const periodo = rede.periodo || "Dados atualizados mensalmente";
   $("#redes").append(h("article", { class: "painel rede rede-ig revelar", "data-rede": "Instagram" },
     h("div", { class: "lado-mockup ig-palco" },
       cenaModerna(base, ao, nums),
